@@ -1,0 +1,109 @@
+body {
+    background-color: #e6e9ef;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.ticket {
+    background: #ffffff;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.ticket-header {
+    background: #1a4da1;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.ticket-header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+}
+
+.flight-info {
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+.ticket-body {
+    padding: 25px;
+    text-align: center;
+}
+
+.passenger-label {
+    font-size: 0.65rem;
+    color: #888;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.passenger-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 5px 0 20px 0;
+    color: #333;
+}
+
+.btn-detect {
+    background: #1a4da1;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.btn-detect:hover {
+    background: #123675;
+}
+
+.stub-line {
+    margin: 25px 0;
+    border-top: 2px dashed #d1d1d1;
+    position: relative;
+}
+
+.stub-line::before, .stub-line::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #e6e9ef; 
+    border-radius: 50%;
+    top: -11px;
+}
+
+
+
+#demo {
+    font-family: 'Courier New', monospace;
+    color: #444;
+    font-size: 0.9rem;
+    min-height: 40px;
+}
+
+.coords-box {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.status {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 0.7rem;
+}

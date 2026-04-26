@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>Inspiración Asíncrona</title>
+</head>
+<body>
+
+    <div id="frase-contenedor">
+        <h1 id="texto-frase">"Haz clic para encontrar inspiración"</h1>
+        <p id="autor-frase"></p>
+    </div>
+
+    <button id="btn-inspirar" onclick="obtenerFrase()">Dame un consejo</button>
+
+    <script>
+        function obtenerFrase() {
+            const boton = document.getElementById("btn-inspirar");
+            const texto = document.getElementById("texto-frase");
+
+            boton.innerHTML = "Consultando a las musas...";
+            boton.disabled = true;
+            boton.style.backgroundColor = "#f0a500";
+
+            fetch('https://api.adviceslip.com/advice')
+                .then(response => response.json())
+                .then(data => {
+                    texto.innerHTML = `"${data.slip.advice}"`;
+                    document.getElementById("autor-frase").innerHTML = `- Consejo del día`;
+
+                    boton.innerHTML = "Dame otro consejo";
+                    boton.disabled = false;
+                    boton.style.backgroundColor = "#0077b6";
+                })
+                .catch(error => {
+                    texto.innerHTML = "Hubo un error en la conexión.";
+                    boton.disabled = false;
+                    boton.style.backgroundColor = "#e63946";
+                });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Skeleton Personalizado</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="tarjeta">
+    <div id="estado-carga">
+      <p>Cargando...</p>
+    </div>
+  </div>
+
+  <script>
+    const mostrarDatos = (data) => {
+      document.getElementById('estado-carga').innerHTML = `
+        <p><strong>${data[0].name}</strong></p>
+        <p>Ciudad: ${data[0].city}, ${data[0].country}</p>
+      `;
+    };
+
+    const mostrarError = () => {
+      document.getElementById('estado-carga').innerHTML = `
+        <p>Algo salió mal. Revisa tu conexión.</p>
+        <button onclick="fetchData()">🔄 Intentar de nuevo</button>
+      `;
+    };
+
+    const fetchData = async () => {
+      document.getElementById('estado-carga').innerHTML = `
+        <div class="skeleton" style="height:20px; width:60%; margin-bottom:10px;"></div>
+        <div class="skeleton" style="height:20px; width:80%;"></div>
+      `;
+
+      try {
+        const response = await fetch('https://api.api-ninjas.com/v1/airports?name=LAX');
+        const data = await response.json();
+        mostrarDatos(data);
+      } catch (error) {
+        mostrarError();
+      }
+    };
+
+    fetchData();
+  </script>
+</body>
+</html>

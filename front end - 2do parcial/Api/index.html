@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pase de Abordar - Ubicación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="ticket">
+        <div class="ticket-header">
+            <h1>BOARDING PASS</h1>
+            <span class="flight-info">Vuelo #</span>
+        </div>
+        
+        <div class="ticket-body">
+            <p class="passenger-label">Nombre Pasajero</p>
+            <p class="passenger-name">Andres De Anda</p>
+            
+            <button class="btn-detect" onclick="getLocation()">DETECTAR UBICACIÓN</button>
+            
+            <div class="stub-line"></div>
+            
+            <div id="demo">Esperando señal de satélite...</div>
+        </div>
+    </div>
+
+    <script>
+        function getLocation() {
+            const display = document.getElementById("demo");
+            
+            if (navigator.geolocation) {
+                display.innerHTML = "Localizando...";
+                navigator.geolocation.getCurrentPosition(success, showError);
+            } else {
+                display.innerHTML = "Error: GPS no compatible.";
+            }
+        }
+
+        function success(position) {
+            const display = document.getElementById("demo");
+            const lat = position.coords.latitude.toFixed(6);
+            const lon = position.coords.longitude.toFixed(6);
+            
+            display.innerHTML = `
+                <div class="coords-box">
+                    <strong>LATITUD:</strong> ${lat}<br>
+                    <strong>LONGITUD:</strong> ${lon}
+                </div>
+                <small class="status">ESTADO: CONFIRMADO</small>
+            `;
+        }
+
+        function showError(error) {
+            const display = document.getElementById("demo");
+            display.innerHTML = "Acceso denegado o señal débil.";
+        }
+    </script>
+</body>
+</html>

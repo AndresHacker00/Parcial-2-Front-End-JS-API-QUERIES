@@ -1,0 +1,81 @@
+/* Configuración General */
+body {
+    background-color: #1a1a2e; /* Fondo oscuro tipo editor de video */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e0e0;
+    margin: 0;
+}
+
+h2 {
+    margin-top: 20px;
+    color: #4cc9f0; /* Azul neón */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+p {
+    margin-bottom: 20px;
+    font-style: italic;
+    color: #a0a0a0;
+}
+
+/* El Contenedor del Canvas */
+canvas {
+    background-color: #000;
+    border: 8px solid #16213e;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    margin-top: 10px;
+    border-radius: 8px;
+    max-width: 90%;
+    transition: transform 0.3s ease;
+}
+
+canvas:hover {
+    transform: scale(1.02); /* Efecto de zoom ligero al pasar el mouse */
+}
+
+/* Panel de Controles */
+.controles {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+/* Estilo de los Botones */
+button {
+    padding: 12px 25px;
+    background-color: #4361ee;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+
+/* Diferenciación de colores por botón */
+button:nth-child(1) { background-color: #3f37c9; } /* Original */
+button:nth-child(2) { background-color: #480ca8; } /* B/N */
+button:nth-child(3) { background-color: #f72585; } /* Loco/Cyberpunk */
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    filter: brightness(1.2);
+}
+
+button:active {
+    transform: translateY(0);
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>Menú | El Capibara Azul</title>
+</head>
+<body>
+ 
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Menú | El Capibara Azul</title>
+</head>
+<body>
+
+    <h1>☕ Menú Digital</h1>
+    
+    <main id="galeria"></main>
+
+    <script>
+        const productosCapibara = [
+            {
+                nombre: "Capuchino Clásico",
+                precio: 55,
+                categoria: "Caliente",
+                imagen: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=300&q=80"
+            },
+            {
+                nombre: "Frappé de Matcha",
+                precio: 85,
+                categoria: "Frío",
+                imagen: "https://images.unsplash.com/photo-1536514072410-5019a3c69182?w=300&q=80"
+            },
+            {
+                nombre: "Panini de Tres Quesos",
+                precio: 120,
+                categoria: "Alimentos",
+                imagen: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&q=80"
+            }, 
+            {
+                nombre: "Té de Jazmín",
+                precio: 45,
+                categoria: "Caliente",
+                imagen: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&q=80"
+            },
+            {
+                nombre: "Ciruelas como condimento",
+                precio: 25,
+                categoria: "Frío",
+                imagen: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=300&q=80"
+            }
+        ];
+
+        let contenedor = document.getElementById("galeria");
+
+        productosCapibara.forEach(producto => {
+            contenedor.innerHTML += `
+                <div class="tarjeta">
+                    <img src="${producto.imagen}" alt="${producto.nombre}">
+                    <h2>${producto.nombre}</h2>
+                    <p>Precio: $${producto.precio}</p>
+                    <p>Categoría: ${producto.categoria}</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
+    
+    
+    <main id="galeria"></main>
+ 
+ 
+    <script>
+        // 1. LA BASE DE DATOS (El Arreglo de Objetos)
+        const productosCapibara = [
+            {
+                nombre: "Capuchino Clásico",
+                precio: 55,
+                categoria: "Caliente",
+                imagen: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=300&q=80"
+            },
+            {
+                nombre: "Frappé de Matcha",
+                precio: 85,
+                categoria: "Frío",
+                imagen: "https://images.unsplash.com/photo-1536514072410-5019a3c69182?w=300&q=80"
+            },
+            {
+                nombre: "Panini de Tres Quesos",
+                precio: 120,
+                categoria: "Alimentos",
+                imagen: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&q=80"
+            }, 
+            {
+                nombre: "Té de Jazmín",
+                precio: 45,
+                categoria: "Caliente",
+                imagen: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&q=80"
+            },
+            {
+                nombre: "Mango En cuadritos",
+                precio: 300,
+                categoria: "Frio",
+                imagen: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=300&q=80"
+"
+            }
+        ];
+ 
+ 
+        // 2. EL CONTENEDOR (Donde vamos a pintar)
+        let contenedor = document.getElementById("galeria");
+ 
+ 
+        // 3. TU MISIÓN: Escribe el ciclo forEach aquí abajo para imprimir las 3 tarjetas en pantalla
+        // RECUERDA: Usa contenedor.innerHTML += ` HTML AQUÍ `;
+        
+        productosCapibara.forEach(producto => {
+            contenedor.innerHTML += `
+                <div class="tarjeta">
+                    <img src="${producto.imagen}" alt="${producto.nombre}">
+                    <h2>${producto.nombre}</h2>
+                    <p>Precio: $${producto.precio}</p>
+                    <p>Categoría: ${producto.categoria}</p>
+                </div>
+            `;
+        });
+ 
+ 
+    </script>
+</body>
+</html>
